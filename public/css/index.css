@@ -1,42 +1,55 @@
-        #filters {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-        }
+#filters {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    overflow-x: auto;
+    padding: 1rem 0;
+}
 
-        .filter {
-            text-align: center;
-            margin-right: 2rem;
-            margin-top: 2rem;
-            opacity: 0.7;
-            text-decoration: none;
-            color: black;
-        }
+/* hide scrollbar */
+#filters::-webkit-scrollbar {
+    display: none;
+}
 
-        .filter:hover {
-            opacity: 1;
-            cursor: pointer;
-        }
+.filter {
+    flex: 0 0 auto;
+    text-align: center;
+    opacity: 0.7;
+    text-decoration: none;
+    color: black;
+    min-width: 80px;
+}
 
-        .filter p {
-            font-size: 0.8rem;
-        }
+.filter:hover {
+    opacity: 1;
+}
 
-        .filter i {
-            font-size: 1.3rem;
-            color: black;
-        }
+.filter i {
+    font-size: 1.2rem;
+}
 
-        .tax-info {
-            display: none;
-        }
+.filter p {
+    font-size: 0.75rem;
+    margin: 0;
+}
 
-        .tax-toggle {
-            border: 1px black solid;
-            border-radius: 1rem;
-            height: 3.25rem;
-            padding: 1rem;
-            margin-left: 8rem;
-            display: flex;
-            align-items: center;
-        }
+/* 🔥 TAX TOGGLE FIX */
+.tax-toggle {
+    flex: 0 0 auto;
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    margin-right: 0.25rem;
+}
+
+/* 🔥 MOBILE FIX */
+@media (max-width: 768px) {
+    #filters {
+        gap: 1rem;
+    }
+
+    .tax-toggle {
+        margin-left: 1rem;
+    }
+}

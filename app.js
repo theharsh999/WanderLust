@@ -29,7 +29,7 @@ app.use(methodOverride("_method"));
 app.engine("ejs", ejsMate);
 app.use(express.static(path.join(__dirname, "public")));
 
-const MONGO_URL = "mongodb://127.0.0.1:27017/wanderlust";
+// const MONGO_URL = "mongodb://127.0.0.1:27017/wanderlust";
 async function main() {
     await mongoose.connect(atlasDB_Url);
 }
@@ -38,15 +38,12 @@ main()
         console.log("Database connected successfully")
     });
 
-const store = MongoStore.createKrupteinAdapter({
+const store = MongoStore.create({
     mongoUrl: atlasDB_Url,
-    crypto: {
-        secret: process.env.SECRET,
-    },
     touchAfter: 24 * 3600,
 });
 
-store.on("error", ()=>{
+store.on("error", (err)=>{
     console.log("Error in Mongo Session Store", err);
 });
 
@@ -109,6 +106,9 @@ app.use((req, res, next) => {
 
 app.use((err, req, res, next) => {
     let { statusCode = 500, message = "Something went wrong!" } = err;
+    if (res.headersSent) {
+        return next(err);
+    }
     res.status(statusCode).render("error", { err });
 });
 
