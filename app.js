@@ -16,6 +16,7 @@ const passport = require("passport");
 const LocalStrategy = require("passport-local")
 const User = require("./models/user.js");
 const atlasDB_Url = process.env.ATLASDB_URL;
+const PORT = process.env.PORT || 8080;
 
 const listingRouter = require("./routes/listing.js")
 const reviewRouter = require("./routes/review.js")
@@ -112,7 +113,7 @@ app.use((err, req, res, next) => {
     res.status(statusCode).render("error", { err });
 });
 
-app.listen(8080, () => {
-    console.log("Listening on port 8080");
+app.listen(PORT, () => {
+    console.log(`Listening on port ${PORT}`);
 });
 
